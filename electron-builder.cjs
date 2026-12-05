@@ -28,7 +28,7 @@ const displayName =
 
 // macOS signing is opt-in: set CSC_LINK (base64 .p12 or path) + CSC_KEY_PASSWORD, or CSC_NAME
 // for a keychain identity. Notarization additionally needs APPLE_TEAM_ID and Apple credentials.
-// See README → "macOS signing & notarization".
+// See docs/desktop.md → "macOS signing and notarization".
 const macSigning = Boolean(process.env.CSC_LINK || process.env.CSC_NAME);
 const macNotarize = macSigning && Boolean(process.env.APPLE_TEAM_ID);
 

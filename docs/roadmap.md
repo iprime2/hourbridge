@@ -6,7 +6,7 @@ The order is chosen so that every stage is useful on its own and nothing is buil
 
 | Stage | What | Backend? | Status |
 | --- | --- | --- | --- |
-| 0 | Export/import settings, calendar links, share link | No | Done |
+| 0 | Export/import settings, calendar links, share link, and more (below) | No | Done |
 | 1 | Decisions and groundwork | No | Next |
 | 2 | Accounts and sync (web only) | Yes | Blocked on decisions 1–5 |
 | 3 | Sync in the desktop and iOS apps | Yes | After 2 |
@@ -22,7 +22,14 @@ Features that needed no account, no server and no new third party.
 - **Share link**. Your cities go in the URL *fragment* (`#share=…`), which browsers never send to a server. Opening one shows a banner — *Add N new cities* (skips zones you already have), *Replace my cities*, *Dismiss*. Your home city and settings are never changed by a link. Limits: 30 cities, 40-character labels, zones must exist.
 - **Add to Google Calendar / Outlook** from the planner, as links to each calendar's own "new event" page. No API, no sign-in, no permissions. Shown on the web and desktop; the iOS app keeps the Share sheet and `.ics`.
 
-Not verified here: the Google and Outlook link formats come from their public documentation and were not clicked through with real accounts (in particular, Outlook work/school accounts may behave differently from outlook.live.com); the iOS and Electron runtimes can't be exercised on Linux, only the adapter contract is tested.
+Shipped since, still with no backend:
+
+- **A meeting in the share link.** *Copy link* carries the planned meeting (start as an absolute time, length, title); the receiver opens it in their own time zone.
+- **Good times in the days ahead.** The planner lists the best slots of the next 7 or 14 days.
+- **People and boards.** A row can name a person with their own working hours and days; several saved boards of cities.
+- **Your own days off.** Any row can carry named days off on its own calendar, such as festivals missing from the holiday data, company holidays or leave.
+
+Not verified: the Google and Outlook link formats come from their public documentation and were not clicked through with real accounts (in particular, Outlook work/school accounts may behave differently from outlook.live.com); the iOS and Electron runtimes can't be exercised on Linux, only the adapter contract is tested.
 
 ## Stage 1 — decisions and groundwork (no backend yet)
 
@@ -35,13 +42,13 @@ Cheap to do now, expensive to retrofit.
 
 ## Decisions needed before Stage 2
 
-These are the owner's to make; none can be settled by code.
+These are the maintainer's to make; none can be settled by code. If you want to work on anything past Stage 0, open an issue first so it can be discussed against these decisions.
 
 1. **Hosting terms.** Vercel's Hobby plan is for personal, non-commercial use. A product with accounts and workspaces is likely beyond it, which conflicts with "don't pay". Either stay personal-scale (and accept the limit), or budget for a paid plan or another host.
 2. **Auth provider.** A hosted provider (Clerk) is the fast path but is a third party and means loosening the strict CSP (`'self'` only) for its scripts and requests. Our own auth keeps the CSP strict at the cost of building and securing login ourselves.
 3. **A registered domain.** Needed for the provider's production mode, for Google's OAuth verification (Stage 5) and for email that reaches inboxes. The name Hourbridge has **not** been checked as a domain, in the App Store / Microsoft Store or as a trademark; nothing is registered or published under it.
 4. **Privacy wording.** "Nothing leaves the device" stops being true when sync exists. The README, the in-app text and the privacy page change together, and sync is **opt-in**.
-5. **Accounts and secrets.** The owner creates the provider and database accounts and puts the keys into the host's environment settings. Keys are never given to, or committed by, the assistant.
+5. **Accounts and secrets.** The maintainer creates the provider and database accounts and puts the keys into the host's environment settings. Keys are never committed to the repository or shared in issues.
 
 ## Stage 2 — accounts and sync, web only
 
@@ -84,4 +91,14 @@ Free-tier figures from third-party pages disagree and change often (Clerk's free
 - All time math stays in `src/core`; the server stores state and never computes times.
 - Anything that arrives from outside — a settings file, a share link, a sync payload — is untrusted and is validated before it touches state.
 - No third-party script, font or request is added without asking, and the CSP is not loosened without asking.
-- Nothing is registered, published or paid for without the owner's say-so.
+- Nothing is registered, published or paid for without the maintainer's say-so.
+
+## Good next steps that need no backend
+
+These fit the current architecture and are open to contributors. Comment on or open an issue before starting, so two people don't build the same thing.
+
+- **Recurring-meeting check.** Pick a weekly slot and see the next weeks per city, with daylight-saving shifts and holidays flagged ("our 9 AM IST standup moves for London on 29 March").
+- **Copy grid as image.** A canvas render of the grid for pasting into chat.
+- **Converter pages.** Static pages such as "IST to PST", generated at build time from the city list.
+- **A supported Electron version.** Electron 41 is out of support; its security advisories are ignored in `osv-scanner.toml` only until 2026-12-26.
+- **Better holiday coverage.** Missing countries and India's festival holidays are best fixed upstream in date-holidays (see [Public-holiday data](holiday-data.md)).
