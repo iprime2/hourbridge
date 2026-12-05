@@ -196,11 +196,11 @@ jobs:
           env.WIN_STORE_PUBLISHER == '' ||
           env.WIN_STORE_PUBLISHER_DISPLAY_NAME == '')
         shell: bash
-        run: echo "::notice title=Microsoft Store package skipped::Set the WIN_STORE_IDENTITY_NAME, WIN_STORE_PUBLISHER and WIN_STORE_PUBLISHER_DISPLAY_NAME secrets (from Partner Center → Product identity) to build it. See the README."
+        run: echo "::notice title=Microsoft Store package skipped::Set the WIN_STORE_IDENTITY_NAME, WIN_STORE_PUBLISHER and WIN_STORE_PUBLISHER_DISPLAY_NAME secrets (from Partner Center → Product identity) to build it. See docs/desktop.md."
 
       # Signed + notarized when the secrets below exist; otherwise electron-builder.cjs
       # falls back to an unsigned build (empty secrets evaluate to ""), so forks and
-      # first-time setups still succeed. See README → "macOS signing & notarization".
+      # first-time setups still succeed. See docs/desktop.md → "macOS signing and notarization".
       - name: Build macOS DMG + ZIP
         if: matrix.platform == 'mac'
         env:

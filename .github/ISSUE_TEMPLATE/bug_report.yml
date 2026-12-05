@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in Hourbridge doesn't work or shows the wrong time.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a security problem, please don't use this form: see SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: cities
+    attributes:
+      label: Cities and date
+      description: |
+        Time-zone bugs depend on the details. Which cities were on screen, which one is home,
+        and which date and hour? Your working hours and days, if they matter.
+      placeholder: "Home: Kolkata. Also: London, New York. Date: Sun 1 Nov 2026, the 1 AM column."
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where
+      options:
+        - Web app (desktop browser)
+        - Web app (phone or tablet)
+        - Desktop app (macOS)
+        - Desktop app (Windows)
+        - iOS app
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: "Chrome 140 on macOS 15"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, console errors, or steps to reproduce.
