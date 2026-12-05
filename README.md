@@ -48,8 +48,8 @@ You need [Node.js](https://nodejs.org/) 22 and npm.
 ```bash
 git clone https://github.com/iprime2/hourbridge.git
 cd hourbridge
-ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci   # drop the variable if you'll run the desktop app
-npm run dev:web                          # open http://localhost:5175
+npm ci
+npm run dev:web   # open http://localhost:5175
 ```
 
 | Command | What it does |

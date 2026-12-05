@@ -100,5 +100,4 @@ These fit the current architecture and are open to contributors. Comment on or o
 - **Recurring-meeting check.** Pick a weekly slot and see the next weeks per city, with daylight-saving shifts and holidays flagged ("our 9 AM IST standup moves for London on 29 March").
 - **Copy grid as image.** A canvas render of the grid for pasting into chat.
 - **Converter pages.** Static pages such as "IST to PST", generated at build time from the city list.
-- **A supported Electron version.** Electron 41 is out of support; its security advisories are ignored in `osv-scanner.toml` only until 2026-12-26.
 - **Better holiday coverage.** Missing countries and India's festival holidays are best fixed upstream in date-holidays (see [Public-holiday data](holiday-data.md)).

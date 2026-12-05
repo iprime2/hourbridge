@@ -8,6 +8,8 @@ The desktop apps are Electron builds of the same planner, with a few extras: an 
 npm run dev    # Electron and Vite with hot reload
 ```
 
+The first run downloads the Electron binary (about 100 MB); `npm install` no longer does, since Electron 43. The desktop apps need macOS 13 or later, or 64-bit Windows 10 or later.
+
 On WSL without a GUI, use WSLg or `xvfb-run`; hardware acceleration is disabled on Linux to improve WSL compatibility.
 
 ### Desktop widget

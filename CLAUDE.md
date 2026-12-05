@@ -5,7 +5,7 @@ A timezone planner: one TypeScript codebase shipped as a **web app / PWA** (the 
 ## Commands
 
 ```bash
-npm ci                      # add ELECTRON_SKIP_BINARY_DOWNLOAD=1 where you don't need to run Electron (CI, cloud, Vercel)
+npm ci                      # Electron's binary is fetched on first `npm run dev`/`preview`, not at install
 npm test                    # Vitest (jsdom); includes scripts/ and the service-worker tests
 npm run lint                # typecheck (web + node projects)
 npm run build               # Electron bundles → out/

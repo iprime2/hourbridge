@@ -35,7 +35,7 @@ More detail is in [`.claude/skills/web-preflight/SKILL.md`](../.claude/skills/we
 `vercel.json` already contains everything Vercel needs.
 
 1. Sign in at [vercel.com](https://vercel.com) with GitHub, then **Add New… → Project**, and import your fork of the repository.
-2. Keep **Root Directory** as `./`. If Vercel's form shows Vite's placeholder defaults instead of the values in `vercel.json`, enter them by hand: **Application Preset** *Other*, **Install Command** `ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci`, **Build Command** `npm run build:web`, **Output Directory** `dist-web`. No environment variables are needed.
+2. Keep **Root Directory** as `./`. If Vercel's form shows Vite's placeholder defaults instead of the values in `vercel.json`, enter them by hand: **Application Preset** *Other*, **Install Command** `npm ci`, **Build Command** `npm run build:web`, **Output Directory** `dist-web`. No environment variables are needed.
 3. **Deploy.** Every push to the production branch then redeploys, and every pull request gets its own preview URL.
 
 Vercel's Hobby plan is free but restricted to personal, non-commercial use. If your copy earns money or is run for a business, use another host or a paid plan.
@@ -44,7 +44,7 @@ Vercel's Hobby plan is free but restricted to personal, non-commercial use. If y
 
 Netlify, Cloudflare Pages, GitHub Pages, S3 and others all work: run `npm run build:web` and serve `dist-web/`. The build uses relative URLs, so it also works under a sub-path such as `https://user.github.io/hourbridge/`. Copy the headers from `vercel.json` if the host lets you set them: the strict Content-Security-Policy (no third-party scripts, styles, fonts or connections), `nosniff`, no framing, no referrer, and `Cache-Control: no-cache` on `sw.js` so updates are noticed.
 
-`ELECTRON_SKIP_BINARY_DOWNLOAD=1` in the install command stops a website build from downloading Electron's ~100 MB binary, which it never runs.
+Installing does not download Electron's ~100 MB binary: since Electron 43 it is fetched only when the desktop app first runs, so a website build never pulls it.
 
 ## Name
 

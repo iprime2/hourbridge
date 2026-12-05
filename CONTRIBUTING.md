@@ -20,7 +20,7 @@ You need Node.js 22 and npm. Building or running the iOS app needs a Mac with Xc
 ```bash
 git clone https://github.com/iprime2/hourbridge.git
 cd hourbridge
-npm ci            # add ELECTRON_SKIP_BINARY_DOWNLOAD=1 if you won't run the desktop app
+npm ci
 npm run dev:web   # the web app at http://localhost:5175
 ```
 
