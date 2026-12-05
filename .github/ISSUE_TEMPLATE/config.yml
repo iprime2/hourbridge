@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/iprime2/hourbridge/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
+  - name: Missing or wrong public holidays
+    url: https://github.com/commenthol/date-holidays/issues
+    about: Holiday data comes from date-holidays. Fixing a country there fixes it here too (or open a bug here if the app shows it wrongly).
