@@ -79,7 +79,7 @@ module.exports = {
     // No certificate configured → ship an unsigned build instead of failing.
     ...(macSigning ? {} : { identity: null }),
     extendInfo: {
-      LSMinimumSystemVersion: "12.0",
+      LSMinimumSystemVersion: "13.0",
     },
   },
 };
