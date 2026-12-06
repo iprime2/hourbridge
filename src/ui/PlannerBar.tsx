@@ -3,6 +3,7 @@ import '@ui/planner.css'
 import { copyText, downloadTextFile, fileSlug } from '@ui/browser'
 import { HolidayIcon } from '@ui/icons'
 import UpcomingSlots, { type UpcomingSlotsProps } from '@ui/UpcomingSlots'
+import RecurringCheck from '@ui/RecurringCheck'
 import {
   describeDuration,
   formatDuration,
@@ -69,7 +70,10 @@ interface PlannerBarProps {
    * the other person's own timezone. The desktop and iOS apps have no such address and leave it out.
    */
   shareBase?: string
-  /** Search the days after the one shown for good times (left out, only the day is planned). */
+  /**
+   * Search the days after the one shown for good times, and check a planned meeting week by week
+   * from that day (left out, only the day is planned).
+   */
   upcoming?: Pick<UpcomingSlotsProps, 'from' | 'holidays' | 'now' | 'onPick'>
 }
 
@@ -379,6 +383,18 @@ export default function PlannerBar({
             {homeIsOff ? ' At home that is a day off.' : ''}
             {daysOff.length > 0 ? ` ${daysOffSentence(daysOff)}` : ''}
           </p>
+          {upcoming ? (
+            <RecurringCheck
+              date={upcoming.from}
+              meeting={meeting}
+              locations={locations}
+              homeZone={homeZone}
+              homeLabel={homeLabel}
+              timeFormat={timeFormat}
+              workHours={workHours}
+              holidays={upcoming.holidays}
+            />
+          ) : null}
         </>
       ) : (
         <div className="planner-empty">
