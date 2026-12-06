@@ -19,6 +19,7 @@ Hourbridge is released under the [MIT License](LICENSE), and **anyone is welcome
 - **Your working hours and days** are set once, in your home time zone, and shown in every city's local time, so the green columns line up. A moon marks a city that is asleep then.
 - **Meeting planner**: each person's local time for the selection, who would be asleep, the best times (you're working and nobody's asleep) or the best compromise. Meetings from 15 minutes, starting on any quarter hour.
 - **Good times in the days ahead**: the best slots of the next 7 or 14 days, one click to open.
+- **Weekly meetings**: *Repeats weekly?* checks the same slot for the next 4, 8 or 12 weeks and flags the weeks a city's local time moves because its clocks change, and the weeks someone is on a holiday or a day off.
 - Half-hour and 45-minute zones (India, Nepal) and daylight-saving changes are handled correctly, with `DST` and `DST soon` badges.
 
 **People, holidays and days off**

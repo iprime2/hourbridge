@@ -414,6 +414,12 @@ html.is-mobile-ui body {
   background: none;
 }
 
+/* Same for the weekly check: no scroll inside the scrolling planner area. */
+.m-planner .recurring-weeks {
+  max-height: none;
+  overflow: visible;
+}
+
 .m-planner .upcoming-row {
   grid-template-columns: 1fr;
 }

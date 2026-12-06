@@ -161,3 +161,65 @@
 .planner-status:not(:empty) {
   margin-top: 6px;
 }
+
+/* "Repeats weekly?": the planned meeting checked week by week (RecurringCheck.tsx). */
+.recurring {
+  margin-top: 6px;
+}
+
+.recurring-toggle {
+  min-height: 28px;
+  padding: 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.recurring-panel {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+}
+
+.recurring-panel p {
+  margin: 0 0 6px;
+}
+
+.recurring-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.recurring-head {
+  font-weight: 600;
+}
+
+.recurring-quiet {
+  color: var(--text-muted);
+}
+
+.recurring-weeks {
+  display: grid;
+  gap: 4px;
+  max-height: 9rem;
+  margin: 0 0 6px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.recurring-week {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.recurring-date {
+  flex: 0 0 6.5rem;
+  font-weight: 650;
+}
+
+.recurring-notes {
+  flex: 1 1 16rem;
+  min-width: 0;
+}

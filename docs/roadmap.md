@@ -26,6 +26,7 @@ Shipped since, still with no backend:
 
 - **A meeting in the share link.** *Copy link* carries the planned meeting (start as an absolute time, length, title); the receiver opens it in their own time zone.
 - **Good times in the days ahead.** The planner lists the best slots of the next 7 or 14 days.
+- **Recurring-meeting check.** *Repeats weekly?* checks a planned meeting at the same home time for the next 4, 8 or 12 weeks. It flags a city whose local time moves because its clocks change, plus holidays, days off and anyone asleep, and names once the problems that hold every week.
 - **People and boards.** A row can name a person with their own working hours and days; several saved boards of cities.
 - **Your own days off.** Any row can carry named days off on its own calendar, such as festivals missing from the holiday data, company holidays or leave.
 
@@ -97,7 +98,6 @@ Free-tier figures from third-party pages disagree and change often (Clerk's free
 
 These fit the current architecture and are open to contributors. Comment on or open an issue before starting, so two people don't build the same thing.
 
-- **Recurring-meeting check.** Pick a weekly slot and see the next weeks per city, with daylight-saving shifts and holidays flagged ("our 9 AM IST standup moves for London on 29 March").
 - **Copy grid as image.** A canvas render of the grid for pasting into chat.
 - **Converter pages.** Static pages such as "IST to PST", generated at build time from the city list.
 - **Better holiday coverage.** Missing countries and India's festival holidays are best fixed upstream in date-holidays (see [Public-holiday data](holiday-data.md)).
