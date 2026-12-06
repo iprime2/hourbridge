@@ -44,9 +44,8 @@ describe('Vercel deployment config', () => {
     expect(read('.gitignore')).toContain('dist-web/')
   })
 
-  it('skips the ~100 MB Electron download during install (the web build never runs Electron)', () => {
-    expect(vercel.installCommand).toContain('ELECTRON_SKIP_BINARY_DOWNLOAD=1')
-    expect(vercel.installCommand).toContain('npm ci')
+  it('installs from the lockfile (Electron fetches its binary only when the desktop app first runs)', () => {
+    expect(vercel.installCommand).toBe('npm ci')
   })
 
   it('pins Node so the build matches CI and the Capacitor CLI requirement', () => {

@@ -48,7 +48,7 @@ Hourbridge has no backend, no accounts and no analytics. Cities, settings, peopl
 
 ## Stack
 
-- [electron-vite](https://electron-vite.org/) · Electron 41 · React 19 · TypeScript
+- [electron-vite](https://electron-vite.org/) · Electron 45 · React 19 · TypeScript
 - [Vite](https://vite.dev/) static build and a small hand-written service worker for the web app
 - [Capacitor](https://capacitorjs.com/) 8 (iOS, Swift Package Manager)
 - [Luxon](https://moment.github.io/luxon/) for all time-zone math
