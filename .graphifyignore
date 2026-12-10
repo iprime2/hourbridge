@@ -1,0 +1,3 @@
+# Paths graphify leaves out of the knowledge graph (gitignore syntax).
+# vibe-setup keeps a pristine copy of the installed toolkit here; graphing it would duplicate every skill.
+.claude/.vibe-setup/
