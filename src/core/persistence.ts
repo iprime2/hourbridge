@@ -6,7 +6,8 @@ import {
   type WorkHours
 } from '@core/timeEngine'
 import { sameDays, sanitizeWorkDays } from '@core/workDays'
-import { DEFAULT_LOCATIONS, HOME_TIMEZONE, type Location } from '@core/timezones'
+import { HOME_TIMEZONE, type Location } from '@core/timezones'
+import { detectLocalZone, firstRunLocations } from '@core/cityOptions'
 import { cleanPersonFields } from '@core/people'
 
 export const HB_STORAGE_KEY = 'hb:state'
@@ -280,9 +281,16 @@ export function loadResolvedState(
   return resolveState(loadPersistedState(storage))
 }
 
-/** Fill in every default, and expand the boards so each one carries its cities. */
-export function resolveState(stored: PersistedState | null): ResolvedState {
-  const locations = stored?.locations ?? DEFAULT_LOCATIONS.map((l) => ({ ...l }))
+/**
+ * Fill in every default, and expand the boards so each one carries its cities. On a first run
+ * (nothing stored) the cities start with the visitor's own zone as home: `localZone`, which is
+ * the device's zone unless a caller (a test) passes one. Stored cities are never touched.
+ */
+export function resolveState(
+  stored: PersistedState | null,
+  localZone: string | null = stored ? null : detectLocalZone()
+): ResolvedState {
+  const locations = stored?.locations ?? firstRunLocations(localZone)
   const { boards, activeBoard } = stored
     ? parseBoards(stored.boards, stored.activeBoard, locations)
     : { boards: [{ id: DEFAULT_BOARD_ID, name: DEFAULT_BOARD_NAME, locations }], activeBoard: DEFAULT_BOARD_ID }

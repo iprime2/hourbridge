@@ -6,6 +6,7 @@ import {
   detectLocalZone,
   filterCityOptions,
   localCityOption,
+  firstRunLocations,
   parseOffsetQuery,
   searchCities
 } from '@core/cityOptions'
@@ -133,5 +134,40 @@ describe('local zone', () => {
       expect(option.id.startsWith('local:')).toBe(true)
       expect(option.label.startsWith('My location')).toBe(true)
     }
+  })
+})
+
+describe('firstRunLocations', () => {
+  const summary = (zone: string | null) =>
+    firstRunLocations(zone).map((l) => `${l.label}${l.isHome ? '*' : ''}`).join(' ')
+
+  it('keeps the built-in cities, IST home, when the zone is unknown or names no place', () => {
+    const builtIn = 'Miami IST* AEST London Tokyo'
+    expect(summary(null)).toBe(builtIn)
+    expect(summary('UTC')).toBe(builtIn)
+    expect(summary('Etc/GMT+5')).toBe(builtIn)
+    expect(summary('Not/AZone')).toBe(builtIn)
+    expect(summary('Asia/Kolkata')).toBe(builtIn)
+  })
+
+  it('makes a built-in city home when the visitor is there, including under a legacy zone name', () => {
+    expect(summary('Europe/London')).toBe('Miami IST AEST London* Tokyo')
+    expect(summary('America/New_York')).toBe('Miami* IST AEST London Tokyo')
+    expect(summary('Asia/Calcutta')).toBe('Miami IST* AEST London Tokyo')
+  })
+
+  it('adds any other zone as home in the old home’s place, keeping IST as an ordinary city', () => {
+    // A curated city keeps its picker id and name; any other zone gets one from the zone.
+    expect(summary('Europe/Paris')).toBe('Miami Paris* IST AEST London Tokyo')
+    expect(summary('Asia/Kathmandu')).toMatch(/^Miami Kathmandu\* IST AEST London Tokyo$/)
+    const rows = firstRunLocations('America/Los_Angeles')
+    expect(rows.filter((l) => l.isHome)).toHaveLength(1)
+    expect(new Set(rows.map((l) => l.id)).size).toBe(rows.length)
+    expect(rows.find((l) => l.isHome)?.iana).toBe('America/Los_Angeles')
+  })
+
+  it('never changes the built-in list itself', () => {
+    firstRunLocations('Europe/Paris')
+    expect(firstRunLocations(null).find((l) => l.isHome)?.id).toBe('ist')
   })
 })
