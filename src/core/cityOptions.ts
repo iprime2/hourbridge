@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import type { IanaTimezone } from './timezones'
+import { DEFAULT_LOCATIONS, type IanaTimezone, type Location } from './timezones'
 
 export interface CityOption {
   id: string
@@ -258,4 +258,40 @@ export function localCityOption(): CityOption | null {
     iana: canonical,
     aliases: ['local', 'here', 'me', 'current', 'my location']
   }
+}
+
+/**
+ * Zones that say nothing about where someone is: browsers that hide the time zone (Firefox's
+ * resistFingerprinting, Tor) and servers report UTC. A home there would be a guess, not a place.
+ */
+function isPlaceless(iana: string): boolean {
+  return iana === 'UTC' || iana === 'GMT' || iana.startsWith('Etc/')
+}
+
+/**
+ * The cities a first visit starts with: the built-in set, with the visitor's own zone as home.
+ * A zone already in the set becomes its home row; any other zone is added as a new home row in
+ * the old home's place (the old home stays, as an ordinary city). With no zone, or one that
+ * names no place (UTC), it is the built-in set as it is. Pure: pass `detectLocalZone()`.
+ */
+export function firstRunLocations(zone: IanaTimezone | null): Location[] {
+  const defaults = DEFAULT_LOCATIONS.map((l) => ({ ...l }))
+  if (!zone || !isValidZone(zone) || isPlaceless(zone)) return defaults
+  const home = canonicalZone(zone)
+  const unmark = (l: Location): Location => {
+    const copy = { ...l }
+    delete copy.isHome
+    return copy
+  }
+
+  const match = defaults.find((l) => canonicalZone(l.iana) === home)
+  if (match) return defaults.map((l) => (l.id === match.id ? { ...l, isHome: true } : unmark(l)))
+
+  const curated = CITY_OPTIONS.find((c) => c.iana === home)
+  const row: Location = curated
+    ? { id: curated.id, label: curated.label, iana: home, isHome: true }
+    : { id: `tz:${home}`, label: labelFromZone(home), iana: home, isHome: true }
+  const at = Math.max(0, defaults.findIndex((l) => l.isHome))
+  const others = defaults.filter((l) => l.id !== row.id).map(unmark)
+  return [...others.slice(0, at), row, ...others.slice(at)]
 }

@@ -3,6 +3,7 @@ import {
   isWidgetView,
   loadPersistedState,
   loadResolvedState,
+  resolveState,
   normalizeWorkHours,
   parsePersistedState,
   PERSIST_VERSION,
@@ -467,5 +468,34 @@ describe('v7: a row’s own days off', () => {
       label: 'London',
       iana: 'Europe/London'
     })
+  })
+})
+
+describe('first run: the visitor’s own zone is home', () => {
+  it('starts with the given zone as home when nothing is stored', () => {
+    const state = resolveState(null, 'Europe/Paris')
+    expect(state.locations.find((l) => l.isHome)?.iana).toBe('Europe/Paris')
+    expect(state.locations.map((l) => l.label)).toContain('IST')
+    expect(state.boards[0].locations).toEqual(state.locations)
+  })
+
+  it('reads the device’s zone by default, and keeps IST home where the zone names no place', () => {
+    // The shared test setup pins TZ=UTC, which a privacy-hardened browser also reports.
+    const state = resolveState(null)
+    expect(state.locations.find((l) => l.isHome)?.id).toBe('ist')
+    expect(state.locations).toEqual(DEFAULT_LOCATIONS.map((l) => ({ ...l })))
+  })
+
+  it('never changes stored cities, whatever the device’s zone', () => {
+    const stored = parsePersistedState(
+      JSON.stringify({
+        version: PERSIST_VERSION,
+        locations: [{ id: 'tokyo', label: 'Tokyo', iana: 'Asia/Tokyo', isHome: true }],
+        timeFormat: '12h'
+      })
+    )
+    expect(stored).not.toBeNull()
+    const state = resolveState(stored, 'Europe/Paris')
+    expect(state.locations.map((l) => `${l.label}${l.isHome ? '*' : ''}`)).toEqual(['Tokyo*'])
   })
 })

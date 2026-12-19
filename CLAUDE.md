@@ -53,7 +53,7 @@ The owner does not want to pay for Apple Developer, Microsoft Store or code-sign
 - jsdom has no `DragEvent` (build one with `createEvent` and set `clientY` via `Object.defineProperty`) and no `Blob.stream`.
 - In Vitest, type the parameters of `vi.fn(async (a: X) => …)` or it infers zero arguments.
 - In user-event, `[[` types a literal `[`.
-- `vitest.setup.ts` clears `localStorage['hb:state']` between tests (guarded for node-environment tests).
+- `vitest.setup.ts` clears `localStorage['hb:state']` between tests (guarded for node-environment tests), and pins `TZ=UTC` so a first run (`resolveState(null)`) gets the built-in cities, IST home, on any machine. A first run uses the device's zone as home (`firstRunLocations` in `src/core/cityOptions.ts`); to test that, pass a zone, as in `resolveState(null, 'Europe/Paris')`.
 
 ## graphify
 
