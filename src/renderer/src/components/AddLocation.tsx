@@ -48,6 +48,7 @@ export default function AddLocation({
         ref={triggerRef}
         type="button"
         className="btn btn-primary"
+        data-tour="add"
         aria-label="Add location"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}

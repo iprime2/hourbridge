@@ -225,7 +225,7 @@ export default function PlannerBar({
   const bestRange: HourRange | null = best ? { start: best.homeHour, end: best.homeHour } : null
 
   return (
-    <section className="planner" role="region" aria-label="Meeting planner">
+    <section className="planner" data-tour="planner" role="region" aria-label="Meeting planner">
       {meeting && selection && plan ? (
         <>
           <div className="planner-head">

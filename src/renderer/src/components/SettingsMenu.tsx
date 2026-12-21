@@ -18,6 +18,8 @@ interface SettingsMenuProps {
   onImportSettings?: (settings: ResolvedState) => void
   boardControls?: BoardControls
   savedBoards?: { boards: readonly Board[]; activeBoard: string }
+  /** Replay the guided tour (the popover closes first). */
+  onStartTour?: () => void
 }
 
 export default function SettingsMenu(props: SettingsMenuProps) {
@@ -50,6 +52,7 @@ export default function SettingsMenu(props: SettingsMenuProps) {
         ref={buttonRef}
         type="button"
         className="btn btn-icon"
+        data-tour="settings"
         aria-label="Settings"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -80,6 +83,14 @@ export default function SettingsMenu(props: SettingsMenuProps) {
               props.onSortByOffset()
               setOpen(false)
             }}
+            onStartTour={
+              props.onStartTour
+                ? () => {
+                    setOpen(false)
+                    props.onStartTour?.()
+                  }
+                : undefined
+            }
           />
         </div>
       ) : null}

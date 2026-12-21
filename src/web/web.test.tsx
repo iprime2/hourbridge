@@ -7,12 +7,15 @@ import InstallPrompt, { DISMISS_KEY, isIos, isStandalone } from './InstallPrompt
 import { registerServiceWorker } from './registerServiceWorker'
 import { resolveThemeColor, watchThemeColor } from './themeColor'
 import { mockMatchMedia } from './mediaMock'
+import { TOUR_STORAGE_KEY } from '@core/persistence'
 
 const DAY = 24 * 60 * 60 * 1000
 
 describe('WebApp: one site, two layouts', () => {
   beforeEach(() => {
     localStorage.clear()
+    // clear() also drops the shared setup's "tour seen" flag; these tests are not about the tour.
+    localStorage.setItem(TOUR_STORAGE_KEY, '1')
     document.documentElement.classList.remove('is-mobile-ui')
     document.documentElement.removeAttribute('data-theme')
   })
@@ -100,6 +103,8 @@ describe('InstallPrompt', () => {
 
   beforeEach(() => {
     localStorage.clear()
+    // clear() also drops the shared setup's "tour seen" flag; these tests are not about the tour.
+    localStorage.setItem(TOUR_STORAGE_KEY, '1')
     mockMatchMedia({})
     setUserAgent(DESKTOP_UA)
     delete (navigator as unknown as Record<string, unknown>).standalone

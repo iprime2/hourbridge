@@ -100,6 +100,7 @@ Some gotchas: jsdom has no `DragEvent` or `Blob.stream`; the shared test setup t
 - Everything must be reachable by keyboard on desktop, with a visible focus ring. Touch targets are at least 44 pt.
 - Never carry meaning by colour alone: working hours, holidays and people's own hours all have a shape or a label too.
 - Colours come from the tokens in `src/ui/tokens.css`. Page-level touch rules are scoped to `html.is-mobile-ui`.
+- The first-visit tour (`src/ui/Tour.tsx`, words in `src/ui/tourSteps.ts`) highlights elements by their `data-tour` attribute. Moving or renaming one of those controls? Keep its marker and update the step's text if what it does changed: a test fails when a step points at nothing.
 - The `ui-review` playbook in [`.claude/skills/ui-review/SKILL.md`](.claude/skills/ui-review/SKILL.md) is the checklist reviewers use.
 
 ## Platforms you can't build locally

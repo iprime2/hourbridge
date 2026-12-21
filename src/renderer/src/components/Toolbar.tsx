@@ -39,6 +39,8 @@ interface ToolbarProps {
   /** Boards: a switcher here once there are two, and their section in Settings. */
   boardControls?: BoardControls
   savedBoards?: { boards: readonly Board[]; activeBoard: string }
+  /** Replay the guided tour from Settings. */
+  onStartTour?: () => void
 }
 
 function formatStripLabel(date: CalendarDate, homeZone: string): string {
@@ -81,7 +83,8 @@ export default function Toolbar({
   onAddLocation,
   onOpenWidget,
   boardControls,
-  savedBoards
+  savedBoards,
+  onStartTour
 }: ToolbarProps) {
   const strip = stripDates(selectedDate, homeZone)
   const today = now.setZone(homeZone)
@@ -106,7 +109,7 @@ export default function Toolbar({
         <h1 className="toolbar-title">Hourbridge</h1>
       </div>
 
-      <div className="date-strip" role="group" aria-label="Comparison date">
+      <div className="date-strip" data-tour="dates" role="group" aria-label="Comparison date">
         <button
           type="button"
           className="btn btn-icon btn-ghost"
@@ -202,6 +205,7 @@ export default function Toolbar({
           onSortByOffset={onSortByOffset}
           boardControls={boardControls}
           savedBoards={savedBoards}
+          onStartTour={onStartTour}
         />
       </div>
     </header>

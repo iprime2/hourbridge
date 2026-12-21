@@ -344,3 +344,38 @@ export function isWidgetView(
   const normalized = hash.replace(/^#\/?/, '')
   return normalized === 'widget'
 }
+
+/**
+ * Remembers that the first-visit tour was shown, finished or skipped. A separate key, so the
+ * stored state's shape and version stay as they are (an older reader just ignores it).
+ */
+export const TOUR_STORAGE_KEY = 'hb:tour'
+
+/** Has this device seen the tour? A storage that can't be read counts as seen: never nag. */
+export function hasSeenTour(storage: Pick<Storage, 'getItem'> | null = safeStorage()): boolean {
+  if (!storage) return true
+  try {
+    return storage.getItem(TOUR_STORAGE_KEY) !== null
+  } catch {
+    return true
+  }
+}
+
+export function markTourSeen(storage: Pick<Storage, 'setItem'> | null = safeStorage()): void {
+  try {
+    storage?.setItem(TOUR_STORAGE_KEY, '1')
+  } catch {
+    // Full or blocked storage: the tour may show once more; nothing else depends on it.
+  }
+}
+
+/**
+ * Should the tour open by itself? Only on a true first visit: nothing stored yet, the tour not
+ * seen, and not arriving through a share link (those visitors came to see something specific).
+ */
+export function shouldAutoStartTour(
+  hash: string,
+  storage: Pick<Storage, 'getItem'> | null = safeStorage()
+): boolean {
+  return !hash.startsWith('#share=') && loadPersistedState(storage) === null && !hasSeenTour(storage)
+}

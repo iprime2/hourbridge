@@ -74,7 +74,7 @@ export default function MobileGrid({
   const homeLabel = locations.find((l) => l.isHome)?.label ?? homeZone
 
   return (
-    <div className="m-scroll" ref={scrollRef} role="grid" aria-label="Timezone comparison grid">
+    <div className="m-scroll" data-tour="grid" ref={scrollRef} role="grid" aria-label="Timezone comparison grid">
       <div className="m-table">
         <div className="m-row m-head" role="row">
           <div className="m-corner" role="columnheader">
@@ -125,6 +125,7 @@ export default function MobileGrid({
               <button
                 type="button"
                 className="m-city"
+                data-tour={location.isHome ? 'home-row' : undefined}
                 aria-label={`${location.person ? `${location.person}, ` : ''}${location.label} options`}
                 onClick={() => onOpenCity(location.id)}
               >

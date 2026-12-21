@@ -37,6 +37,7 @@ Hourbridge is released under the [MIT License](LICENSE), and **anyone is welcome
 
 **Everywhere**
 
+- **A guided tour** on your first visit shows every part of the app and how to use it; take it again any time from Settings.
 - **Starts where you are**: on your first visit your own time zone is home, read from your device (nothing is sent anywhere).
 - Search every IANA time zone by city, country, abbreviation (`PST`) or UTC offset (`+5:30`); rename cities, set any one as home, and reorder by dragging or with the keyboard.
 - Light, dark and system themes with WCAG AA contrast; 12- or 24-hour clock; keyboard shortcuts on desktop.

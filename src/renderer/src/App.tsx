@@ -4,6 +4,9 @@ import TimeGrid from '@renderer/components/TimeGrid'
 import PlannerBar from '@ui/PlannerBar'
 import SharedCitiesPrompt from '@ui/SharedCitiesPrompt'
 import UpcomingHolidays from '@ui/UpcomingHolidays'
+import Tour from '@ui/Tour'
+import { DESKTOP_TOUR_STEPS } from '@ui/tourSteps'
+import { markTourSeen, shouldAutoStartTour } from '@core/persistence'
 import { HolidayIcon, MoonIcon } from '@ui/icons'
 import { isEditableTarget } from '@ui/browser'
 import { buildTimelineForLocations } from '@core/formatters'
@@ -19,6 +22,8 @@ import type { BoardControls } from '@ui/Boards'
 
 export default function App() {
   const state = useHourbridgeState()
+  // Read before the first save below: on a first visit nothing is stored yet.
+  const [tourOpen, setTourOpen] = useState(() => shouldAutoStartTour(window.location.hash))
   const now = useNow('minute')
   const shared = useSharedLink()
   useTheme(state.theme)
@@ -62,6 +67,7 @@ export default function App() {
   // Keyboard shortcuts (ignored while typing): ⌘/Ctrl+K add, T today, [ ] previous/next day.
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
+      if (tourOpen) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setAddOpen(true)
@@ -74,7 +80,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [goToToday, shiftDate])
+  }, [goToToday, shiftDate, tourOpen])
 
   // Native menu (macOS/Windows) drives the same actions.
   useEffect(() => {
@@ -130,6 +136,7 @@ export default function App() {
         onOpenWidget={window.hb?.openWidget ? () => void window.hb?.openWidget() : undefined}
         boardControls={boardControls}
         savedBoards={state.savedBoards}
+        onStartTour={() => setTourOpen(true)}
       />
 
       <SharedCitiesPrompt
@@ -209,7 +216,7 @@ export default function App() {
 
       <UpcomingHolidays locations={state.locations} from={state.selectedDate} now={now} />
 
-      <footer className="legend" aria-label="Legend">
+      <footer className="legend" data-tour="legend" aria-label="Legend">
         <span className="legend-item">
           <span className="legend-swatch is-work" /> Your working hours
         </span>
@@ -235,6 +242,16 @@ export default function App() {
           <kbd className="kbd">]</kbd> change day
         </span>
       </footer>
+
+      {tourOpen ? (
+        <Tour
+          steps={DESKTOP_TOUR_STEPS}
+          onClose={() => {
+            markTourSeen()
+            setTourOpen(false)
+          }}
+        />
+      ) : null}
     </div>
   )
 }

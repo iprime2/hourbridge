@@ -175,6 +175,7 @@ export default function LocationRow({
         .filter(Boolean)
         .join(' ')}
       role="row"
+      data-tour={location.isHome ? 'home-row' : undefined}
       aria-label={`${location.person ? `${location.person}, ` : ''}${location.label} timezone row`}
       // dragenter too: a fast pointer can enter a row before the next dragover arrives.
       onDragEnter={reorder?.onDragOver}
