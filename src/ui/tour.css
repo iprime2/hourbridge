@@ -1,0 +1,107 @@
+/* The first-visit tour (Tour.tsx), shared by both layouts. Its own class names, so no scoping. */
+
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+/* Holds back clicks on the page while the tour is open. */
+.tour-blocker {
+  position: absolute;
+  inset: 0;
+}
+
+/* No target: the whole page is dimmed. */
+.tour-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--tour-scrim);
+}
+
+/* A target: everything but it is dimmed, and it gets an outline. */
+.tour-spotlight {
+  position: fixed;
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  box-shadow: 0 0 0 9999px var(--tour-scrim);
+  pointer-events: none;
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.tour-card {
+  position: fixed;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.tour-card.is-floating {
+  transition: top 0.2s ease, left 0.2s ease;
+}
+
+/* Phones: pinned to the edge away from the highlighted part, clear of the notch and home bar. */
+.tour-card.is-docked {
+  left: 12px;
+  right: 12px;
+  width: auto;
+  max-height: 55vh;
+}
+
+.tour-card.is-docked.is-bottom {
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+
+.tour-card.is-docked.is-top {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+.tour-progress {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tour-title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tour-body p {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tour-spacer {
+  flex: 1 1 auto;
+}
+
+/* 44 pt touch targets in the touch layout. */
+.tour.is-touch .tour-actions .btn {
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-spotlight,
+  .tour-card.is-floating {
+    transition: none;
+  }
+}

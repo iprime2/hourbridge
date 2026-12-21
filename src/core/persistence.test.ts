@@ -4,6 +4,10 @@ import {
   loadPersistedState,
   loadResolvedState,
   resolveState,
+  hasSeenTour,
+  markTourSeen,
+  shouldAutoStartTour,
+  TOUR_STORAGE_KEY,
   normalizeWorkHours,
   parsePersistedState,
   PERSIST_VERSION,
@@ -497,5 +501,43 @@ describe('first run: the visitor’s own zone is home', () => {
     expect(stored).not.toBeNull()
     const state = resolveState(stored, 'Europe/Paris')
     expect(state.locations.map((l) => `${l.label}${l.isHome ? '*' : ''}`)).toEqual(['Tokyo*'])
+  })
+})
+
+describe('the first-visit tour flag', () => {
+  const memory = (entries: Record<string, string> = {}) => {
+    const data = new Map(Object.entries(entries))
+    return {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v)
+    }
+  }
+  const saved = JSON.stringify({ version: PERSIST_VERSION, locations: DEFAULT_LOCATIONS, timeFormat: '12h' })
+
+  it('remembers that the tour was seen, under its own key', () => {
+    const storage = memory()
+    expect(hasSeenTour(storage)).toBe(false)
+    markTourSeen(storage)
+    expect(hasSeenTour(storage)).toBe(true)
+    expect(storage.getItem(TOUR_STORAGE_KEY)).toBe('1')
+    expect(storage.getItem(HB_STORAGE_KEY)).toBeNull()
+  })
+
+  it('counts storage that cannot be read as seen, and never throws on a failed write', () => {
+    expect(hasSeenTour(null)).toBe(true)
+    expect(hasSeenTour({ getItem: () => { throw new Error('blocked') } })).toBe(true)
+    expect(() => markTourSeen({ setItem: () => { throw new Error('full') } })).not.toThrow()
+  })
+
+  it('starts by itself only on a true first visit', () => {
+    expect(shouldAutoStartTour('', memory())).toBe(true)
+    // Someone who already has cities saved is not a first-time visitor.
+    expect(shouldAutoStartTour('', memory({ [HB_STORAGE_KEY]: saved }))).toBe(false)
+    // Seen (finished or skipped) before.
+    expect(shouldAutoStartTour('', memory({ [TOUR_STORAGE_KEY]: '1' }))).toBe(false)
+    // Arriving through a share link: they came to see something specific.
+    expect(shouldAutoStartTour('#share=abc', memory())).toBe(false)
+    // Unreadable storage never nags.
+    expect(shouldAutoStartTour('', null)).toBe(false)
   })
 })

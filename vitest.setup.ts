@@ -11,6 +11,12 @@ process.env.TZ = 'UTC'
 // "today" would pass on most days and fail on, say, 25 December or 26 January.
 beforeEach(() => setHolidayLoader(null))
 
+// The first-visit tour stays closed unless a test asks for it (it would cover every first-run App
+// test): a test that wants it removes this key, as tour.ui.test.tsx does.
+beforeEach(() => {
+  if (typeof localStorage !== 'undefined') localStorage.setItem('hb:tour', '1')
+})
+
 afterEach(() => {
   cleanup()
   // Plain-Node test files (e.g. the service worker's) have no localStorage.

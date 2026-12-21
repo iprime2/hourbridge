@@ -240,6 +240,7 @@ export default function TimeGrid({
     <>
       <div
         className="time-grid"
+        data-tour="grid"
         ref={gridRef}
         role="grid"
         aria-label="Timezone comparison grid"

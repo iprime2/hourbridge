@@ -35,6 +35,8 @@ interface SettingsPanelProps {
   boardControls?: BoardControls
   /** Every board with its cities, so an exported file carries them all. */
   savedBoards?: { boards: readonly Board[]; activeBoard: string }
+  /** Replay the guided tour. Without it there is no "Take the tour" button. */
+  onStartTour?: () => void
 }
 
 interface SegmentedProps<T extends string> {
@@ -97,7 +99,8 @@ export default function SettingsPanel({
   onImportSettings,
   onExportFile,
   boardControls,
-  savedBoards
+  savedBoards,
+  onStartTour
 }: SettingsPanelProps) {
   const [pending, setPending] = useState<ResolvedState | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
@@ -352,6 +355,12 @@ export default function SettingsPanel({
       {onSortByOffset ? (
         <button type="button" className="btn" onClick={onSortByOffset}>
           Sort rows west → east
+        </button>
+      ) : null}
+
+      {onStartTour ? (
+        <button type="button" className="btn" onClick={onStartTour}>
+          Take the tour
         </button>
       ) : null}
     </div>

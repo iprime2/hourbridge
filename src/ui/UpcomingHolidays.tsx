@@ -139,7 +139,7 @@ export default function UpcomingHolidays({ locations, from, now, count = 3 }: Up
     .filter((r) => r.days.length > 0)
 
   return (
-    <section className="upcoming" aria-label="Upcoming public holidays">
+    <section className="upcoming" data-tour="holidays" aria-label="Upcoming public holidays">
       <div className="upcoming-head">
         <h2 className="upcoming-title">Upcoming holidays</h2>
         <span className="upcoming-from">{isToday ? 'from today' : `from ${formatHolidayDate(from)}`}</span>

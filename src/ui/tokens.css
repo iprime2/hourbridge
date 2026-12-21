@@ -48,6 +48,8 @@
   --shadow-sm: 0 1px 2px rgba(15, 26, 43, 0.06), 0 1px 3px rgba(15, 26, 43, 0.08);
   --shadow-md: 0 4px 12px rgba(15, 26, 43, 0.1);
   --shadow-lg: 0 16px 40px rgba(15, 26, 43, 0.2);
+  /* Dims the page around the guided tour's spotlight. */
+  --tour-scrim: rgba(15, 26, 43, 0.55);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -85,6 +87,7 @@
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    --tour-scrim: rgba(0, 0, 0, 0.66);
   }
 }
 
@@ -118,6 +121,7 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --tour-scrim: rgba(0, 0, 0, 0.66);
 }
 
 *,

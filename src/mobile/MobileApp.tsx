@@ -6,6 +6,9 @@ import PlannerBar from '@ui/PlannerBar'
 import SettingsPanel from '@ui/SettingsPanel'
 import SharedCitiesPrompt from '@ui/SharedCitiesPrompt'
 import UpcomingHolidays from '@ui/UpcomingHolidays'
+import Tour from '@ui/Tour'
+import { TOUCH_TOUR_STEPS } from '@ui/tourSteps'
+import { markTourSeen, shouldAutoStartTour } from '@core/persistence'
 import PersonEditor from '@ui/PersonEditor'
 import DaysOffEditor from '@ui/DaysOffEditor'
 import type { DayOff } from '@core/daysOff'
@@ -33,6 +36,8 @@ function dayLabel(date: CalendarDate, zone: string): string {
 
 export default function MobileApp() {
   const state = useHourbridgeState()
+  // Read before the first save: on a first visit nothing is stored yet.
+  const [tourOpen, setTourOpen] = useState(() => shouldAutoStartTour(window.location.hash))
   const shared = useSharedLink()
   const now = useNow('minute')
   useTheme(state.theme)
@@ -119,6 +124,7 @@ export default function MobileApp() {
           <button
             type="button"
             className="btn btn-icon"
+            data-tour="add"
             aria-label="Add location"
             onClick={() => setSheet({ kind: 'add' })}
           >
@@ -127,6 +133,7 @@ export default function MobileApp() {
           <button
             type="button"
             className="btn btn-icon"
+            data-tour="settings"
             aria-label="Settings"
             onClick={() => setSheet({ kind: 'settings' })}
           >
@@ -145,7 +152,7 @@ export default function MobileApp() {
         </div>
       ) : null}
 
-      <div className="m-datebar" role="group" aria-label="Comparison date">
+      <div className="m-datebar" data-tour="dates" role="group" aria-label="Comparison date">
         <button
           type="button"
           className="btn btn-icon btn-ghost"
@@ -290,6 +297,10 @@ export default function MobileApp() {
               state.sortByOffset()
               closeSheet()
             }}
+            onStartTour={() => {
+              closeSheet()
+              setTourOpen(true)
+            }}
           />
         </Sheet>
       ) : null}
@@ -315,6 +326,16 @@ export default function MobileApp() {
           onRemove={() => {
             state.removeLocation(activeCity.id)
             closeSheet()
+          }}
+        />
+      ) : null}
+      {tourOpen ? (
+        <Tour
+          touch
+          steps={TOUCH_TOUR_STEPS}
+          onClose={() => {
+            markTourSeen()
+            setTourOpen(false)
           }}
         />
       ) : null}
